@@ -24,6 +24,7 @@ html, body {
     /* Bordeer color */
 
     --border-primary-color: #333333;
+    --bg-fill-color: rgba(50, 240, 36, 0.966);
 
      /* Bordeer Radious */
 
@@ -71,13 +72,17 @@ section .infos {
     flex-grow: 1;
     border-radius: var(--border-radious-sm);
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(20px, 1fr));
-    grid-template-rows: repeat(auto-fill, minmax(20px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+    grid-template-rows: repeat(auto-fill, minmax(50px, 1fr));
     overflow: hidden;
 }
 
 .block {
-    width: 20px;
-    height: 20px;
+    /* width: 20px;
+    height: 20px; */
     border: 1px solid var(--border-primary-color);
+}
+
+.fill{
+    background-color: var(--bg-fill-color);
 }
