@@ -15,14 +15,9 @@ const snake = [ {
     x:1,y:5
 }]
 
-// console.log("Columns:", cols);
-// console.log("Rows:", rows);
+let direction = 'right'
 
-// for (let i = 0; i <rows * cols; i++){
-//     const block = document.createElement('div');
-//     block.classList.add('block')
-//     board.appendChild(block)
-// }
+
 
 for (let row = 0; row < rows; row++) {
     for (let col = 0; col < cols; col++) {
@@ -41,3 +36,13 @@ function render() {
 }
 
 render();
+//1ghonta 3 min 
+
+setInterval(() =>{
+
+    let head = null
+    if (direction === "left"){
+        head = {x: snake[0].x, y:snake[0].y-1}
+    }
+    render()
+},300)
