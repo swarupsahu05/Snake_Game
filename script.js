@@ -38,7 +38,7 @@ function render() {
 render();
 //1ghonta 3 min 
 
-setInterval(() =>{
+intervalId = setInterval(() =>{
 
     let head = null
 
@@ -52,6 +52,11 @@ setInterval(() =>{
         head = {x: snake[0].x+1, y:snake[0].y}
     }
 
+    if (head.x < 0 || head.x >= rows || head.y < 0 || head.y >= cols){
+        alert("Game Over")
+        clearInterval(intervalId)
+    }
+
     snake.forEach(segment => {
 
     blocks[`${segment.x}-${segment.y}`]?.classList.remove('fill');
@@ -63,6 +68,8 @@ setInterval(() =>{
     render();
 },500)
 
+
+//User keys 
 
 addEventListener ("keydown",(event)=>{
 
