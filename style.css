@@ -25,6 +25,7 @@ html, body {
 
     --border-primary-color: #333333;
     --bg-fill-color: rgba(50, 240, 36, 0.966);
+    --bg-food-color: #ff3b3b;
 
      /* Bordeer Radious */
 
@@ -85,4 +86,7 @@ section .infos {
 
 .fill{
     background-color: var(--bg-fill-color);
+}
+.food{
+    background-color: var(--bg-food-color);
 }

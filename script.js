@@ -5,6 +5,8 @@ const blockHeight = 50;
 
 const cols = Math.floor(board.clientWidth / blockWidth);
 const rows = Math.floor(board.clientHeight / blockHeight);
+let intervalId = null;
+let food = { x: Math.floor(Math.random() * rows), y: Math.floor(Math.random() * cols)}
 
 const blocks = []
 const snake = [ {
@@ -30,17 +32,9 @@ for (let row = 0; row < rows; row++) {
 }
 
 function render() {
-    snake.forEach(segment => {
-        blocks[`${segment.x}-${segment.y}`]?.classList.add('fill');
-    });
-}
-
-render();
-//1ghonta 3 min 
-
-intervalId = setInterval(() =>{
-
     let head = null
+
+    blocks[`${food.x}-${food.y}`]?.classList.add('food');
 
     if (direction === "left"){
         head = {x: snake[0].x, y:snake[0].y-1}
@@ -50,6 +44,13 @@ intervalId = setInterval(() =>{
         head = {x: snake[0].x-1, y:snake[0].y}
     }else if (direction ===  "down"){
         head = {x: snake[0].x+1, y:snake[0].y}
+    }
+
+    if (head.x == food.x && head.y ==food.y){
+        blocks[`${food.x}-${food.y}`]?.classList.remove('food');
+        food = { x: Math.floor(Math.random() * rows), y: Math.floor(Math.random() * cols)}
+        blocks[`${food.x}-${food.y}`]?.classList.add('food');
+
     }
 
     if (head.x < 0 || head.x >= rows || head.y < 0 || head.y >= cols){
@@ -65,8 +66,15 @@ intervalId = setInterval(() =>{
 
     snake.unshift(head);
     snake.pop();
-    render();
-},500)
+    snake.forEach(segment => {
+        blocks[`${segment.x}-${segment.y}`]?.classList.add('fill');
+    });
+}
+
+
+// intervalId = setInterval(() =>{
+//     render();
+// },500)
 
 
 //User keys 
