@@ -50,6 +50,7 @@ function render() {
         blocks[`${food.x}-${food.y}`]?.classList.remove('food');
         food = { x: Math.floor(Math.random() * rows), y: Math.floor(Math.random() * cols)}
         blocks[`${food.x}-${food.y}`]?.classList.add('food');
+        snake.unshift(head)
 
     }
 
@@ -72,9 +73,9 @@ function render() {
 }
 
 
-// intervalId = setInterval(() =>{
-//     render();
-// },500)
+intervalId = setInterval(() =>{
+    render();
+},500)
 
 
 //User keys 
