@@ -5,9 +5,18 @@ const startGameModal = document.querySelector(".start-game")
 const gameOverModal = document.querySelector(".game-over")
 const restartButton = document.querySelector(".btn-restart")
 
+const hihScoreElement = document.querySelector("#high-score")
+const scoreElement = document.querySelector("#Score")
+const timeElement = document.querySelector("#Time") 
+
 
 const blockWidth = 50;
 const blockHeight = 50;
+
+let highScore = 0
+let score = 0
+let time = `00-00`
+
 
 const cols = Math.floor(board.clientWidth / blockWidth);
 const rows = Math.floor(board.clientHeight / blockHeight);
@@ -52,14 +61,16 @@ function render() {
         head = {x: snake[0].x+1, y:snake[0].y}
     }
 
+     //food consume logic
     if (head.x == food.x && head.y ==food.y){
         blocks[`${food.x}-${food.y}`]?.classList.remove('food');
         food = { x: Math.floor(Math.random() * rows), y: Math.floor(Math.random() * cols)}
         blocks[`${food.x}-${food.y}`]?.classList.add('food');
         snake.unshift(head)
+        score += 10
+        scoreElement.innerText = score
 
     }
-
     if (head.x < 0 || head.x >= rows || head.y < 0 || head.y >= cols){
         // alert("Game Over")
         clearInterval(intervalId)
