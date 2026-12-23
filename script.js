@@ -25,7 +25,6 @@ let direction = "down"
 
 highScoreElement.innerText = highScore
 
-// Board banao
 const blocks = {}
 for (let row = 0; row < rows; row++) {
     for (let col = 0; col < cols; col++) {
