@@ -73,9 +73,9 @@ function render() {
 }
 
 
-intervalId = setInterval(() =>{
-    render();
-},500)
+// intervalId = setInterval(() =>{
+//     render();
+// },500)
 
 
 //User keys 
